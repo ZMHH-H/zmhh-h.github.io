@@ -15,7 +15,31 @@ layout: default
       <p class="intro-statement">{{ site.data.homepage.research_statement }}</p>
       <div class="intro-bio">{{ content }}</div>
       <div class="intro-links" aria-label="Contact and profiles">
-        <a href="mailto:{{ site.data.socials.email }}">Email <span aria-hidden="true">↗</span></a>
+        <div class="email-contact">
+          <button
+            type="button"
+            class="email-trigger"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="email-contact-popover"
+          >
+            Email <span aria-hidden="true">↗</span>
+          </button>
+          <div id="email-contact-popover" class="email-popover" role="dialog" aria-label="Email contact" hidden>
+            <p class="email-popover-label">Email address</p>
+            <div class="email-popover-row">
+              <p class="email-popover-address">{{ site.data.socials.email | escape }}</p>
+              <button type="button" class="email-copy" aria-label="Copy email address">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                  <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+                </svg>
+                <span class="email-copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="email-copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
         <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub <span aria-hidden="true">↗</span></a>
         {% if site.data.socials.scholar_userid %}
           <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"
@@ -37,7 +61,7 @@ layout: default
     </div>
     <div class="home-news">
       {% assign featured_news = site.news | where: 'featured', true | sort: 'date' | reverse %}
-      {% for item in featured_news limit: 4 %}
+      {% for item in featured_news limit: 5 %}
         {% include personal_news_row.liquid item=item %}
       {% endfor %}
     </div>
@@ -113,3 +137,4 @@ layout: default
     {% endif %}
   </section>
 </div>
+<script defer src="{{ '/assets/js/email-popover.js' | relative_url | bust_file_cache }}"></script>
