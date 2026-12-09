@@ -1,5 +1,13 @@
 research_statement: I build multimodal agents that understand dynamic environments, anticipate future states, and act in the physical world.
 experiences:
+  - organization: MolinX
+    role: Research Intern
+    advisors:
+      - name: Xin Li
+        url: https://lixin4ever.github.io/
+    period: Oct. 2026 — Present
+    description: Robot-use agent, sim-to-real, and reinforcement learning.
+    type: Research
   - organization: Alibaba DAMO Academy
     role: Research Intern · Embodied Intelligence Lab
     advisors:
@@ -7,7 +15,7 @@ experiences:
         url: https://lixin4ever.github.io/
       - name: Deli Zhao
         url: https://zhaodeli.github.io/
-    period: Sep 2025 — Present
+    period: Sep 2025 — Oct. 2026
     description: Embodied foundation models, physical agents, world models, and vision-language-action learning.
     type: Research
   - organization: Tongji University
